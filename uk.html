@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Cloud Console</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="ri-cloud-fill"></i>
+                <span>PRO</span>
+            </div>
+            <ul>
+                <li class="active"><a href="#dashboard"><i class="ri-dashboard-line"></i> Dashboard</a></li>
+                <li><a href="#instances"><i class="ri-server-line"></i> Instances</a></li>
+                <li><a href="#network"><i class="ri-globe-line"></i> Network</a></li>
+                <li><a href="#storage"><i class="ri-hard-drive-2-line"></i> Storage</a></li>
+                <li><a href="#settings"><i class="ri-settings-4-line"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <div class="header-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search resources, IPs, events...">
+                </div>
+                <div class="user-profile">
+                    <div class="status-indicator online"></div>
+                    <span>Admin User</span>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="user">
+                </div>
+            </header>
+
+            <section id="dashboard" class="dashboard-section">
+                <div class="welcome-text">
+                    <h1>Welcome back, Admin 👋</h1>
+                    <p>Here is your cloud infrastructure overview.</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card gradient-1">
+                        <div class="iconBx"><i class="ri-cpu-line"></i></div>
+                        <div>
+                            <div class="numbers">42%</div>
+                            <div class="cardName">Avg. CPU Load</div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-2">
+                        <div class="iconBx"><i class="ri-ram-line"></i></div>
+                        <div>
+                            <div class="numbers">68.1 GB</div>
+                            <div class="cardName">Memory Used</div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-3">
+                        <div class="iconBx"><i class="ri-folder-cloud-line"></i></div>
+                        <div>
+                            <div class="numbers">12</div>
+                            <div class="cardName">Active Buckets</div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-4">
+                        <div class="iconBx"><i class="ri-money-dollar-circle-line"></i></div>
+                        <div>
+                            <div class="numbers">$1,280</div>
+                            <div class="cardName">Month Cost</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details">
+                    <div class="recent-updates">
+                        <div class="cardHeader">
+                            <h2>Live System Events</h2>
+                            <a href="#" class="btn-link">View All</a>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <td>Event ID</td>
+                                    <td>Service</td>
+                                    <td>Status</td>
+                                    <td>Timestamp</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EV-9012</td>
+                                    <td>EC2 Instance</td>
+                                    <td><span class="status green">Running</span></td>
+                                    <td>2 mins ago</td>
+                                </tr>
+                                <tr>
+                                    <td>EV-9011</td>
+                                    <td>RDS Database</td>
+                                    <td><span class="status orange">Warning</span></td>
+                                    <td>5 mins ago</td>
+                                </tr>
+                                <tr>
+                                    <td>EV-9010</td>
+                                    <td>S3 Bucket</td>
+                                    <td><span class="status green">Synced</span></td>
+                                    <td>12 mins ago</td>
+                                </tr>
+                                <tr>
+                                    <td>EV-9009</td>
+                                    <td>Lambda</td>
+                                    <td><span class="status red">Error</span></td>
+                                    <td>25 mins ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="new-instance">
+                        <div class="cardHeader">
+                            <h2>Quick Deploy</h2>
+                        </div>
+                        <div class="form-box">
+                            <div class="inputBox">
+                                <input type="text" required>
+                                <span>Instance Name</span>
+                            </div>
+                            <div class="inputBox">
+                                <select required>
+                                    <option value="" disabled selected></option>
+                                    <option value="t2.micro">t2.micro (Free Tier)</option>
+                                    <option value="t3.medium">t3.medium (General)</option>
+                                    <option value="m5.large">m5.large (Compute)</option>
+                                </select>
+                                <span>Instance Type</span>
+                            </div>
+                            <div class="inputBox">
+                                <button id="deploy-btn" class="btn-submit">Launch Instance</button>
+                            </div>
+                            <div id="deploy-log" class="log-console">
+                                > Ready for deployment...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
